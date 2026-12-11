@@ -385,6 +385,13 @@ window.CT = window.CT || {};
     px(ctx, x - 5, base - 6, 8, 2, '#7bb062');
   }
 
+  function drawRock(ctx, x, base) {
+    px(ctx, x - 5, base - 4, 10, 4, CT.PAL.o);
+    px(ctx, x - 4, base - 3, 8, 3, '#a49aa6');
+    px(ctx, x - 3, base - 4, 4, 1, '#c0b6c2');
+    px(ctx, x - 4, base - 1, 3, 1, '#7d7484');
+  }
+
   function drawFlower(ctx, x, base, c) {
     px(ctx, x, base - 3, 1, 3, '#4f8a3a');
     px(ctx, x - 1, base - 5, 3, 2, c);
@@ -488,6 +495,12 @@ window.CT = window.CT || {};
     }
   };
   Villager.prototype.draw = function (ctx, t, groundY) {
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = '#241c2c';
+    ctx.beginPath();
+    ctx.ellipse(Math.round(this.x), groundY, 6, 1.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
     CT.drawChar(ctx, this.def.sprite, Math.round(this.x), groundY, this.dir < 0, this.act, t, this.bob);
   };
 
@@ -536,6 +549,8 @@ window.CT = window.CT || {};
 
     // props: trees & bushes at both ends and between buildings
     var props = [];
+    props.push({ type: 'rock', x: 14 });
+    props.push({ type: 'rock', x: this.worldW - 40 });
     for (var i = 0; i < this.buildings.length; i++) {
       var b = this.buildings[i];
       if (i > 0) {
@@ -561,6 +576,14 @@ window.CT = window.CT || {};
     props.push({ type: 'flower', x: this.buildings[0].x + 6, c: '#8fc7d0' });
     props.sort(function (a, b) { return a.x - b.x; });
     this.props = props;
+
+    if (this.worldW > this.VW) {
+      this.camX = (this.worldW - this.VW) * 0.5;
+      this.camTarget = this.camX;
+    } else {
+      this.camX = (this.worldW - this.VW) / 2;
+      this.camTarget = this.camX;
+    }
 
     this.syncVillagers(true);
   };
@@ -682,12 +705,12 @@ window.CT = window.CT || {};
     var night = this.night;
     if (night) {
       g.addColorStop(0, 'rgba(40,48,86,0.00)');
-      g.addColorStop(0.65, 'rgba(56,64,104,0.30)');
-      g.addColorStop(1, 'rgba(84,92,132,0.48)');
+      g.addColorStop(0.65, 'rgba(56,64,104,0.24)');
+      g.addColorStop(1, 'rgba(84,92,132,0.40)');
     } else {
       g.addColorStop(0, 'rgba(150,200,235,0.00)');
-      g.addColorStop(0.62, 'rgba(178,216,240,0.26)');
-      g.addColorStop(1, 'rgba(206,232,246,0.52)');
+      g.addColorStop(0.62, 'rgba(178,216,240,0.12)');
+      g.addColorStop(1, 'rgba(206,232,246,0.22)');
     }
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, this.VW, this.groundY);
@@ -761,6 +784,7 @@ window.CT = window.CT || {};
     this.props.forEach(function (p) {
       if (p.type === 'tree') drawTree(ctx, p.x, self.groundY + 1, p.seed || 0, self.night);
       else if (p.type === 'bush') drawBush(ctx, p.x, self.groundY + 1);
+      else if (p.type === 'rock') drawRock(ctx, p.x, self.groundY + 1);
     });
 
     // bunting between buildings (stage 2+)

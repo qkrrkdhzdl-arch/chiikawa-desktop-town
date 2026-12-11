@@ -260,16 +260,17 @@ window.CT = window.CT || {};
     CT.px(ctx, x + 1, y + 3, 3, 1, c); CT.px(ctx, x + 1, y + 4, 1, 1, c); CT.px(ctx, x + 3, y + 4, 1, 1, c);
   };
 
-  /* soft cloud band, drawn with alpha */
+  /* soft pixel cloud */
   CT.drawCloud = function (ctx, x, y, w, alpha) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#ffffff';
-    var h = Math.max(2, Math.round(w * 0.28));
+    var base = Math.max(2, Math.round(w * 0.13));
+    var step = Math.max(2, Math.round(w * 0.16));
     ctx.beginPath();
-    ctx.rect(Math.round(x), Math.round(y), Math.round(w), h);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.rect(Math.round(x + w * 0.18), Math.round(y - h * 0.5), Math.round(w * 0.4), h * 1.4);
+    ctx.rect(Math.round(x), Math.round(y), Math.round(w * 0.88), base);
+    ctx.rect(Math.round(x + w * 0.1), Math.round(y - base), Math.round(w * 0.22), base);
+    ctx.rect(Math.round(x + w * 0.3), Math.round(y - base - step * 0.6), Math.round(w * 0.26), base + step * 0.6);
+    ctx.rect(Math.round(x + w * 0.58), Math.round(y - base * 0.7), Math.round(w * 0.22), base * 0.7);
     ctx.fill();
     ctx.globalAlpha = 1;
   };

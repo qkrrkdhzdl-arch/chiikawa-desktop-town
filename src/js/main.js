@@ -6,14 +6,35 @@
   var ctx = canvas.getContext('2d');
   var bridge = window.chiikawa || null;
   var state = CT.loadState();
+
+  /* ?seed=60 — 미리 자란 마을을 구경하는 데모 상태 */
+  (function seedFromUrl() {
+    var m = /[?&]seed=(\d+)/.exec(location.search);
+    if (!m) return;
+    var n = Math.max(0, Math.min(999, parseInt(m[1], 10) || 0));
+    var s = CT.defaultState();
+    s.cleaned = n; s.leaves = n; s.bytes = n * 240000; s.firstRun = false;
+    s.byCat = {
+      doc: Math.round(n * 0.3), music: Math.round(n * 0.2),
+      video: Math.round(n * 0.14), image: Math.round(n * 0.22), other: Math.round(n * 0.14)
+    };
+    CT.DISCOVERIES.forEach(function (d) { if (CT.progressOf(s, d.cat) >= d.need) s.found.push(d.id); });
+    CT.ACHIEVEMENTS.forEach(function (a) { if (a.test(s)) s.achievements.push(a.id); });
+    state = s;
+    CT.saveState(s);
+  })();
+
   var scene = new CT.Scene(state);
   CT.view = { S: 3, top: 0, vw: 0, vh: 0 };
 
   function layout() {
     var W = Math.max(240, window.innerWidth);
-    var H = Math.max(120, window.innerHeight);
-    var townH = bridge ? H : Math.min(400, Math.max(250, Math.round(H * 0.36)));
-    var S = Math.max(2, Math.min(4, Math.round(W / 470)));
+    var H = Math.max(140, window.innerHeight);
+    var townH = bridge ? H : Math.max(210, Math.min(430, Math.round(H * 0.42)));
+    var S = 2;
+    for (var s = 2; s <= 4; s++) {
+      if (townH / s >= 86 && W / s >= 118) S = s;
+    }
     var VW = Math.ceil(W / S);
     var VH = Math.round(townH / S);
     canvas.width = VW; canvas.height = VH;
