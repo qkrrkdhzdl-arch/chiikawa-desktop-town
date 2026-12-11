@@ -70,7 +70,6 @@
   });
 
   canvas.addEventListener('pointermove', function (e) {
-    if (bridge) updatePassThrough(e);
     if (!down) return;
     var dx = e.clientX - lastX;
     if (!dragging && Math.abs(e.clientX - down.x) > 5) {
@@ -119,16 +118,21 @@
 
   /* mouse pass-through over the empty sky (Electron only) */
   var lastIgnore = null;
-  function updatePassThrough(e) {
+  document.addEventListener('mousemove', function (e) {
+    if (!bridge) return;
+    var el = e.target;
+    var uiHit = false;
+    try { uiHit = !!(el && el.closest && el.closest('.panel, .modal-box, #toolbar, #modal')); } catch (err) { }
     var S = CT.view.S;
     var vy = (e.clientY - CT.view.top) / S;
     var overTown = vy > scene.groundY - 46;
-    var ignore = !overTown;
+    var ignore = !(uiHit || overTown);
     if (ignore !== lastIgnore) {
       lastIgnore = ignore;
       bridge.setIgnore(ignore);
     }
-  }
+  });
+
   function resetPassThrough() {
     if (bridge && lastIgnore !== true) { lastIgnore = true; bridge.setIgnore(true); }
   }
