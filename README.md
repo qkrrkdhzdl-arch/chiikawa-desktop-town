@@ -12,6 +12,10 @@
 
 ![폰 미리보기](docs/shot-phone.png)
 
+| 도감 | 캐릭터 |
+|---|---|
+| ![도감](docs/shot-dex.png) | ![캐릭터](docs/shot-chars.png) |
+
 ## 무엇을 하나요
 
 | | |
