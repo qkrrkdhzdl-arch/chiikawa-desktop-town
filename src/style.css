@@ -224,6 +224,10 @@ body.app .panel { bottom: 10px; }
 .panel-head {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 6px;
+  position: sticky; top: -12px; z-index: 3;
+  background: var(--paper);
+  padding: 4px 0 6px;
+  border-bottom: 2px solid var(--line);
 }
 .panel-title { font-size: 15px; }
 .x {
@@ -398,12 +402,15 @@ body.app .panel-simple { bottom: 10px; }
   .panel {
     left: 0; right: 0; bottom: calc(var(--stripH) + 6px);
     transform: translateY(10px);
-    width: 100%; max-height: 66vh;
+    width: 100%;
+    max-height: calc(100vh - var(--stripH) - 12px);
     border-left: none; border-right: none;
     padding: 10px 12px 16px;
   }
   .panel.open { transform: translateY(0); }
   .book { grid-template-columns: 1fr; }
+  .dex-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .dex-tab { grid-template-columns: 56px 1fr; }
   .page.left { border-right: none; border-bottom: 1px dashed rgba(160, 130, 90, 0.4); min-height: 0; }
   .dex-grid { grid-template-columns: repeat(2, 1fr); }
   .tbtn { width: 46px; height: 40px; font-size: 10px; }
