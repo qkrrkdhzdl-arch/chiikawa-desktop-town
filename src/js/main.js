@@ -31,7 +31,7 @@
   function layout() {
     var W = Math.max(240, window.innerWidth);
     var H = Math.max(140, window.innerHeight);
-    var townH = appMode ? H : Math.max(210, Math.min(430, Math.round(H * 0.42)));
+    var townH = appMode ? H : Math.max(230, Math.min(480, Math.round(H * 0.5)));
     var S = 2;
     for (var s = 2; s <= 4; s++) {
       if (townH / s >= 86 && W / s >= 118) S = s;
