@@ -278,8 +278,8 @@ window.CT = window.CT || {};
   CT.drawCloud = function (ctx, x, y, w, alpha) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#ffffff';
-    var base = Math.max(2, Math.round(w * 0.13));
-    var step = Math.max(2, Math.round(w * 0.16));
+    var base = Math.max(2, Math.round(w * 0.22));
+    var step = Math.max(2, Math.round(w * 0.2));
     ctx.beginPath();
     ctx.rect(Math.round(x), Math.round(y), Math.round(w * 0.88), base);
     ctx.rect(Math.round(x + w * 0.1), Math.round(y - base), Math.round(w * 0.22), base);
