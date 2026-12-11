@@ -44,12 +44,18 @@ window.CT = window.CT || {};
 
   /* ---------------- toast ---------------- */
   function toast(text, kind) {
+    // 패널이 열려 있으면 결과 목록으로 대신 보여 준다
+    if (kind !== 'hint' && document.querySelector('.panel.open')) {
+      var r = el('clean-result');
+      if (r && kind !== 'hint') return;
+    }
     var host = el('toasts');
     var d = document.createElement('div');
     d.className = 'toast ' + (kind || '');
     d.textContent = text;
     host.appendChild(d);
-    setTimeout(function () { d.classList.add('out'); }, 2400);
+    while (host.children.length > 2) host.removeChild(host.firstChild);
+    setTimeout(function () { d.classList.add('out'); }, 2200);
     setTimeout(function () { d.remove(); }, 3000);
   }
 

@@ -642,7 +642,7 @@ window.CT = window.CT || {};
 
   Scene.prototype.setSize = function (VW, VH) {
     this.VW = VW; this.VH = VH;
-    this.groundY = Math.round(VH - Math.min(30, Math.max(22, VH * 0.24)));
+    this.groundY = Math.round(VH - Math.min(42, Math.max(26, VH * 0.3)));
     this.layout(true);
   };
 
