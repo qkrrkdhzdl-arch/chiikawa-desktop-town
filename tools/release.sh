@@ -6,7 +6,7 @@ STAMP="v$(date +%m%d%H%M)"
 python3 - "$STAMP" <<'PY'
 import re, sys
 stamp = sys.argv[1]
-for p in ['src/index.html', 'src/sheet.html', 'src/phone.html']:
+for p in ['src/index.html', 'src/sheet.html', 'src/phone.html', 'src/mac.html']:
     try:
         s = open(p).read()
     except FileNotFoundError:
