@@ -50,6 +50,15 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
     radial-gradient(90% 60% at 18% 12%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%),
     linear-gradient(178deg, #6f9dc4 0%, #8fbcd9 34%, #b8d8e8 62%, #dbe9ee 100%);
 }
+#wallpaper::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(18% 6% at 22% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+    radial-gradient(12% 4% at 34% 33%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+    radial-gradient(22% 7% at 72% 22%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
+    radial-gradient(14% 5% at 84% 26%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
 #hills {
   position: fixed; left: 0; right: 0; bottom: 0; height: 58vh; z-index: 1;
   background:
@@ -59,7 +68,16 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   opacity: 0.5;
   pointer-events: none;
 }
-body.app #wallpaper, body.app #hills { display: none; }
+body.app #wallpaper, body.app #wallpaper::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(18% 6% at 22% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+    radial-gradient(12% 4% at 34% 33%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+    radial-gradient(22% 7% at 72% 22%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
+    radial-gradient(14% 5% at 84% 26%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+#hills { display: none; }
 body.web { background: #8fbcd9; }
 
 /* ---------- menu bar ---------- */

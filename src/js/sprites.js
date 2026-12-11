@@ -11,121 +11,135 @@ window.CT = window.CT || {};
   /* character maps: 14px wide, '.' = transparent */
   CT.MAPS = {
     chiikawa: {
-      pal: { W: '#fdfbf6', w: '#e6e0ee' },
+      pal: { W: '#fdfbf6', w: '#e3ddec' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '..............',
-        '...oo....oo...',
-        '..oWWo..oWWo..',
-        '..oWWooooWWo..',
-        '.oWWWWWWWWWWo.',
-        '.oWWWWWWWWWWo.',
-        '.oWkkWWWWkkWo.',
-        '.oWkkWWWWkkWo.',
-        '.oWppWWWWppWo.',
-        '.oWWWWmmWWWWo.',
-        '..oWWWWWWWWo..',
-        '...oooooooo...',
-        '..oWWWWWWWWo..',
-        '..oWWWWWWWWo..',
-        '..ooWWooWWoo..',
-        '..............'
+        '................',
+        '....oo....oo....',
+        '...oWWooooWWo...',
+        '..oWWWWWWWWWWo..',
+        '.oWWWWWWWWWWWWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWWWWWWWWWWWWo.',
+        '.oppWWWmmWWWppo.',
+        '.oWWWWWWWWWWWWo.',
+        '..oWWWWWWWWWWo..',
+        '...oooooooooo...',
+        '....oWWWWWWo....',
+        '....oWWWWWWo....',
+        '....oWWooWWo....',
+        '....oo..oo......'
       ]
     },
     hachiware: {
-      pal: { B: '#7fa7c4', b: '#5f87a6', W: '#f7f4ec', w: '#e0dbe8' },
+      pal: { W: '#f7f4ec', w: '#ddd8e6', B: '#7fa7c4', b: '#5f87a6' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '..............',
-        '..o........o..',
-        '.oBo......oBo.',
-        '.oBBooooooBBo.',
-        'oWWWWWWWWWWWWo',
-        'oWWWWWWWWWWWWo',
-        'oWWkkWWWWkkWWo',
-        'oWWkkWWWWkkWWo',
-        'oWWWWWWWWWWWWo',
-        'oWWWWmmmmWWWWo',
-        '.oWWWWWWWWWWo.',
-        '..oooooooooo..',
-        '..oWWWWWWWWo..',
-        '..oWWWWWWWWo..',
-        '..ooWWooWWoo..',
-        '..............'
+        '................',
+        '...oo......oo...',
+        '..oBBo....oBBo..',
+        '..oBBooooooBBo..',
+        '.oWWWWWWWWWWWWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWWWWWWWWWWWWo.',
+        '.oppWWWmmWWWppo.',
+        '.oWWWWWWWWWWWWo.',
+        '..oWWWWWWWWWWo..',
+        '...oooooooooo...',
+        '....oWWWWWWo....',
+        '....oWWWWWWo....',
+        '....oWWooWWo....',
+        '....oo..oo......'
       ]
     },
     usagi: {
-      pal: { Y: '#f4cd58', y: '#d8ae3a', W: '#fffdf2' },
+      pal: { Y: '#f4cd58', y: '#dcb13c', m: '#8a5b2c' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '...o....o.....',
-        '...o....o.....',
-        '..oYo..oYo....',
-        '..oYYooYYo....',
-        '..oYYYYYYYYo..',
-        '..oYYYYYYYYo..',
-        '..oYkYYYYkYo..',
-        '..oYYYYYYYYo..',
-        '..oYYmmmmYYo..',
-        '..oYYmmmmYYo..',
-        '..oYYYYYYYYo..',
-        '...oYYYYYYo...',
-        '...oYoYYoYo...',
-        '....oo..oo....'
+        '....o.....o.....',
+        '....o.....o.....',
+        '...oYo...oYo....',
+        '...oYYooYYo.....',
+        '..oYYYYYYYYYYo..',
+        '.oYYYYYYYYYYYYo.',
+        '.oYkkYYYYYYkkYo.',
+        '.oYkkYYYYYYkkYo.',
+        '.oYYppYYYYppYYo.',
+        '.oYYYYYmmYYYYYo.',
+        '.oYYYYYYYYYYYYo.',
+        '..oYYYYYYYYYYo..',
+        '...oooooooooo...',
+        '....oYYYYYYo....',
+        '....oYYooYYo....',
+        '....oo..oo......'
       ]
     },
     momonga: {
-      pal: { P: '#c9bce0', W: '#fbf7ff', w: '#e4dcf2' },
+      pal: { W: '#fbf7ff', w: '#e4dcf2', P: '#c9bce0' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '..oo....oo....',
-        '.oPPo..oPPo...',
-        '.oPPooooPPo...',
-        '.oWWWWWWWWo...',
-        'oWWWWWWWWWWo..',
-        'oWWkkWWkkWWo..',
-        'oWWWWWWWWWWo..',
-        'oWWWWnnWWWWo..',
-        '.oWWWWWWWWo...',
-        '..oooooooo....',
-        '..oWWWWWWo....',
-        '..oWWWWWWo....',
-        '...oo..oo.....',
-        '..............'
+        '..oo......oo....',
+        '.oPPo....oPPo...',
+        '.oPPo....oPPo...',
+        '..oPPooooPPo....',
+        '.oWWWWWWWWWWWWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWkkWWWWWWkkWo.',
+        '.oWWWWWWWWWWWWo.',
+        '.oppWWWnnWWWppo.',
+        '.oWWWWWWWWWWWWo.',
+        '..oWWWWWWWWWWo..',
+        '...oooooooooo...',
+        '....oWWWWWWo....',
+        '....oWWWWWWo....',
+        '....oWWooWWo....',
+        '....oo..oo......'
       ]
     },
     kurimanju: {
-      pal: { B: '#a9713f', b: '#8a5729', L: '#6faa54', l: '#4f8a3a' },
+      pal: { B: '#a9713f', b: '#8a5729', L: '#6faa54', l: '#4f8a3a', m: '#5d3a1f' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '......LL......',
-        '.....LlLL.....',
-        '..ooooooooo...',
-        '.oBBBBBBBBBo..',
-        'oBBBBBBBBBBBo.',
-        'oBBkkBBkkBBBo.',
-        'oBBBBBBBBBBBo.',
-        'oBBBmmmmBBBBo.',
-        '.oBBBBBBBBBo..',
-        '..ooooooooo...',
-        '...oBBBBBo....',
-        '...oBBBBBo....',
-        '....oo.oo.....',
-        '..............'
+        '.......LL.......',
+        '......LlLL......',
+        '...oooooooooo...',
+        '..oBBBBBBBBBBo..',
+        '.oBBBBBBBBBBBBo.',
+        '.oBkkBBBBBBkkBo.',
+        '.oBkkBBBBBBkkBo.',
+        '.oBBBBBBBBBBBBo.',
+        '.oBBBBBmmBBBBBo.',
+        '.oBBBBBBBBBBBBo.',
+        '..oBBBBBBBBBBo..',
+        '...oooooooooo...',
+        '....oBBBBBBo....',
+        '....oBBBBBBo....',
+        '....oBBooBBo....',
+        '....oo..oo......'
       ]
     },
     rakko: {
       pal: { R: '#cbb193', r: '#ab8f6f', n: '#7d5b48' },
+      eye: [[3, 4], [11, 12]],
       rows: [
-        '..............',
-        '..o......o....',
-        '.oRo....oRo...',
-        '.oRRooooRRo...',
-        '.oRRRRRRRRo...',
-        'oRRRRRRRRRRo..',
-        'oRkRRRRRRkRo..',
-        'oRRRRnnRRRRo..',
-        '.oRRRRRRRRo...',
-        '..oooooooo....',
-        '..oRRRRRRo....',
-        '..oRRRRRRo....',
-        '...oo..oo.....',
-        '..............'
+        '................',
+        '...o......o.....',
+        '..oRo....oRo....',
+        '..oRRooooRRo....',
+        '.oRRRRRRRRRRRRo.',
+        '.oRkkRRRRRRkkRo.',
+        '.oRkkRRRRRRkkRo.',
+        '.oRRRRRRRRRRRRo.',
+        '.opRRRRnnRRRRpo.',
+        '.oRRRRRRRRRRRRo.',
+        '..oRRRRRRRRRRo..',
+        '...oooooooooo...',
+        '....oRRRRRRo....',
+        '....oRRRRRRo....',
+        '....oRRooRRo....',
+        '....oo..oo......'
       ]
     }
   };
@@ -175,29 +189,31 @@ window.CT = window.CT || {};
      bob = vertical offset in px, act = 'walk'|'sweep'|'eat'|'talk'|'sasumata'|'jump',
      t = seconds */
   CT.drawChar = function (ctx, name, x, y, flip, act, t, bob) {
+    var map = CT.MAPS[name];
     var img = CT.charImage(name, flip);
     var w = img.width, h = img.height;
-    var ox = Math.round(x - w / 2), oy = Math.round(y - h);
-    ctx.drawImage(img, ox, oy + (bob || 0));
+    var ox = Math.round(x - w / 2), oy = Math.round(y - h) + (bob || 0);
+    ctx.drawImage(img, ox, oy);
 
-    // blink: paint a thin line over the eyes now and then
-    var blink = (Math.sin(t * 0.9 + x * 0.7) > 0.985);
-    if (blink) {
-      ctx.globalAlpha = 0.9;
-      CT.px(ctx, ox + 3, oy + 7 + (bob || 0), 2, 1, '#2a2231');
-      CT.px(ctx, ox + 8, oy + 7 + (bob || 0), 2, 1, '#2a2231');
-      CT.px(ctx, ox + 3, oy + 6 + (bob || 0), 2, 1, CT.PAL.W);
-      CT.px(ctx, ox + 8, oy + 6 + (bob || 0), 2, 1, CT.PAL.W);
-      ctx.globalAlpha = 1;
+    // blink: swap the eye rows for a closed line now and then
+    var blink = (Math.sin(t * 0.85 + x * 0.7) > 0.975);
+    if (blink && map.eye) {
+      var skin = map.pal.W || map.pal.Y || map.pal.R || map.pal.B || CT.PAL.W;
+      var eyeRow = 5;
+      map.eye.forEach(function (pair) {
+        var ex = flip ? (w - 1 - pair[1]) : pair[0];
+        CT.px(ctx, ox + ex, oy + eyeRow, 2, 1, skin);
+        CT.px(ctx, ox + ex, oy + eyeRow + 1, 2, 1, '#2a2231');
+      });
     }
 
-    if (act === 'sweep') CT.drawBroom(ctx, ox, oy + 8 + (bob || 0), flip, t);
-    else if (act === 'sasumata') CT.drawSpear(ctx, ox, oy + 6 + (bob || 0), flip);
-    else if (act === 'eat') CT.drawSnack(ctx, ox + (flip ? 1 : 10), oy + 9 + (bob || 0));
+    if (act === 'sweep') CT.drawBroom(ctx, ox, oy + 9, flip, t);
+    else if (act === 'sasumata') CT.drawSpear(ctx, ox, oy + 6, flip);
+    else if (act === 'eat') CT.drawSnack(ctx, ox + (flip ? 1 : 12), oy + 11);
   };
 
   CT.drawBroom = function (ctx, ox, oy, flip, t) {
-    var bx = flip ? ox + 1 : ox + 10;
+    var bx = flip ? ox + 2 : ox + 12;
     var sway = Math.sin(t * 9) > 0 ? 1 : 0;
     CT.px(ctx, bx, oy, 1, 5, '#b98a52');
     CT.px(ctx, bx + sway, oy + 5, 3, 1, '#d9b76a');
@@ -206,7 +222,7 @@ window.CT = window.CT || {};
   };
 
   CT.drawSpear = function (ctx, ox, oy, flip) {
-    var bx = flip ? ox - 2 : ox + 13;
+    var bx = flip ? ox - 2 : ox + 15;
     CT.px(ctx, bx, oy - 2, 1, 9, '#9a7b52');
     CT.px(ctx, bx - 1, oy - 4, 3, 2, '#c9ccd6');
     CT.px(ctx, bx - 1, oy - 2, 1, 1, '#c9ccd6');
