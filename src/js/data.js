@@ -74,12 +74,12 @@ window.CT = window.CT || {};
 
   /* ---------- buildings (unlocked by cleaned files) ---------- */
   CT.BUILDINGS = [
-    { id: 'house', name: '치이카와의 작은 집', desc: '굴뚝에서 연기가 나는 조그만 집. 치이카와가 산다.', need: 0, w: 54 },
-    { id: 'cave', name: '하치와레의 동굴 집', desc: '바위를 파서 만든 동굴. 문 앞에 낚싯대가 놓여 있다.', need: 4, w: 56 },
-    { id: 'ramen', name: '라면집 랑(郎)', desc: '라꼬가 차리는 라면집. 밤에도 김이 오른다.', need: 10, w: 58 },
-    { id: 'stand', name: '요로이상 가판대', desc: '쿠리만주가 지키는 가판대. 과일 상자가 쌓여 있다.', need: 18, w: 50 },
-    { id: 'school', name: '토벌 학교 · 게시판', desc: '토벌 연습을 하는 마당. 게시판에 모집 공고가 붙는다.', need: 28, w: 58 },
-    { id: 'castle', name: '별사탕 성', desc: '마을이 크게 자라면 나타나는 사탕 성. 모몽가가 좋아한다.', need: 42, w: 62 }
+    { id: 'house', name: '치이카와의 작은 집', desc: '굴뚝에서 연기가 나는 조그만 집. 치이카와가 산다.', need: 0, w: 56 },
+    { id: 'cave', name: '하치와레의 동굴 집', desc: '바위를 파서 만든 동굴. 문 앞에 낚싯대가 놓여 있다.', need: 4, w: 58 },
+    { id: 'ramen', name: '라면집 랑(郎)', desc: '라꼬가 차리는 라면집. 밤에도 김이 오른다.', need: 10, w: 60 },
+    { id: 'stand', name: '요로이상 가판대', desc: '쿠리만주가 지키는 가판대. 과일 상자가 쌓여 있다.', need: 18, w: 52 },
+    { id: 'school', name: '토벌 학교 · 게시판', desc: '토벌 연습을 하는 마당. 게시판에 모집 공고가 붙는다.', need: 28, w: 64 },
+    { id: 'castle', name: '별사탕 성', desc: '마을이 크게 자라면 나타나는 사탕 성. 모몽가가 좋아한다.', need: 42, w: 66 }
   ];
 
   /* ---------- village stages ---------- */
