@@ -123,6 +123,7 @@ window.CT = window.CT || {};
     var p = el('panel-' + name);
     if (!p) return;
     p.classList.add('open');
+    p.scrollTop = 0;
     document.body.classList.add('panel-open');
     CT.sound.blip();
     if (name === 'clean') renderCleanPanel();
