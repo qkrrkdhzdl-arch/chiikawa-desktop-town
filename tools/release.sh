@@ -11,7 +11,7 @@ for p in ['src/index.html', 'src/sheet.html', 'src/phone.html']:
         s = open(p).read()
     except FileNotFoundError:
         continue
-    s2 = re.sub(r'\?v=[A-Za-z0-9]+', '?v=' + stamp, s)
+    s2 = re.sub(r'[?]v[A-Za-z0-9]+', '?v' + stamp, s)
     if s2 != s:
         open(p, 'w').write(s2)
         print(p, '->', stamp)
