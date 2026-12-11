@@ -3,11 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 STAMP="v$(date +%m%d%H%M)"
-if [ -f src/.ver ]; then OLD=$(cat src/.ver); else OLD=""; fi
-sed -i "s/${OLD}/${STAMP}/g" src/index.html src/sheet.html 2>/dev/null || true
-if [ -n "$OLD" ]; then
-  grep -q "$STAMP" src/index.html || { sed -i "s/?v=[a-z0-9]*/?v=${STAMP}/g" src/index.html; }
-fi
+sed -i -E "s/\?v=[A-Za-z0-9]+/?v=${STAMP}/g" src/index.html src/sheet.html src/phone.html 2>/dev/null || true
 echo "$STAMP" > src/.ver
 git add -A
 git -c user.name="박가온" -c user.email="qkrrkdhzdl@gmail.com" commit -qm "${1:-update}" || true
