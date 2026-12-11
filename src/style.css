@@ -79,6 +79,7 @@ body.app #wallpaper, body.app #wallpaper::after {
 }
 #hills { display: none; }
 body.web { background: #8fbcd9; }
+body.app { background: transparent; }
 
 /* ---------- menu bar ---------- */
 #menubar {
