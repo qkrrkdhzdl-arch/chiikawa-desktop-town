@@ -12,10 +12,10 @@ window.CT = window.CT || {};
   CT.MAPS = {
     chiikawa: {
       pal: { W: '#fdfbf6', w: '#e3ddec' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 5,
       rows: [
         '................',
-        '....oo....oo....',
+        '...oWWo..oWWo...',
         '...oWWooooWWo...',
         '..oWWWWWWWWWWo..',
         '.oWWWWWWWWWWWWo.',
@@ -34,12 +34,11 @@ window.CT = window.CT || {};
     },
     hachiware: {
       pal: { W: '#f7f4ec', w: '#ddd8e6', B: '#7fa7c4', b: '#5f87a6' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 4,
       rows: [
-        '................',
-        '...oo......oo...',
-        '..oBBo....oBBo..',
-        '..oBBooooooBBo..',
+        '...oBo....oBo...',
+        '...oBBooooBBo...',
+        '..oWWWWWWWWWWo..',
         '.oWWWWWWWWWWWWo.',
         '.oWkkWWWWWWkkWo.',
         '.oWkkWWWWWWkkWo.',
@@ -56,12 +55,12 @@ window.CT = window.CT || {};
     },
     usagi: {
       pal: { Y: '#f4cd58', y: '#dcb13c', m: '#8a5b2c' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 6,
       rows: [
-        '....o.....o.....',
-        '....o.....o.....',
-        '...oYo...oYo....',
-        '...oYYooYYo.....',
+        '...oYo....oYo...',
+        '...oYo....oYo...',
+        '...oYo....oYo...',
+        '...oYYooooYYo...',
         '..oYYYYYYYYYYo..',
         '.oYYYYYYYYYYYYo.',
         '.oYkkYYYYYYkkYo.',
@@ -78,12 +77,11 @@ window.CT = window.CT || {};
     },
     momonga: {
       pal: { W: '#fbf7ff', w: '#e4dcf2', P: '#c9bce0' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 4,
       rows: [
-        '..oo......oo....',
-        '.oPPo....oPPo...',
-        '.oPPo....oPPo...',
+        '..oPPo..oPPo....',
         '..oPPooooPPo....',
+        '..oWWWWWWWWWWo..',
         '.oWWWWWWWWWWWWo.',
         '.oWkkWWWWWWkkWo.',
         '.oWkkWWWWWWkkWo.',
@@ -100,7 +98,7 @@ window.CT = window.CT || {};
     },
     kurimanju: {
       pal: { B: '#a9713f', b: '#8a5729', L: '#6faa54', l: '#4f8a3a', m: '#5d3a1f' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 5,
       rows: [
         '.......LL.......',
         '......LlLL......',
@@ -122,7 +120,7 @@ window.CT = window.CT || {};
     },
     rakko: {
       pal: { R: '#cbb193', r: '#ab8f6f', n: '#7d5b48' },
-      eye: [[3, 4], [11, 12]],
+      eye: [[3, 4], [11, 12]], eyeRow: 5,
       rows: [
         '................',
         '...o......o.....',
@@ -199,7 +197,7 @@ window.CT = window.CT || {};
     var blink = (Math.sin(t * 0.85 + x * 0.7) > 0.975);
     if (blink && map.eye) {
       var skin = map.pal.W || map.pal.Y || map.pal.R || map.pal.B || CT.PAL.W;
-      var eyeRow = 5;
+      var eyeRow = map.eyeRow || 5;
       map.eye.forEach(function (pair) {
         var ex = flip ? (w - 1 - pair[1]) : pair[0];
         CT.px(ctx, ox + ex, oy + eyeRow, 2, 1, skin);
