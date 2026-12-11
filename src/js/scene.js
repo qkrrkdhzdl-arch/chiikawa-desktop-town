@@ -856,10 +856,10 @@ window.CT = window.CT || {};
     ctx.fillRect(0, 0, this.VW, this.groundY);
 
     var t = this.t * 2.0;
-    for (var i = 0; i < 4; i++) {
-      var cw = 24 + i * 13;
-      var cx = ((i * 173 + t) % (this.worldW + 200)) - 100 - this.camX * 0.2;
-      CT.drawCloud(ctx, cx, this.groundY * 0.22 + (i % 3) * this.groundY * 0.18, cw, night ? 0.05 : 0.11);
+    for (var i = 0; i < 3; i++) {
+      var cw = 16 + i * 9;
+      var cx = ((i * 211 + t) % (this.worldW + 220)) - 110 - this.camX * 0.2;
+      CT.drawCloud(ctx, cx, this.groundY * 0.26 + (i % 3) * this.groundY * 0.2, cw, night ? 0.07 : 0.16);
     }
     if (!night) {
       for (var b = 0; b < 2; b++) {
