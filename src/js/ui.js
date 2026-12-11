@@ -126,7 +126,15 @@ window.CT = window.CT || {};
     p.scrollTop = 0;
     document.body.classList.add('panel-open');
     CT.sound.blip();
-    if (name === 'clean') renderCleanPanel();
+    if (name === 'clean') {
+      if (mode === 'real' && !scanData) {
+        el('clean-cats').innerHTML = '<p class="panel-sub">폴더를 읽고 있어요…</p>';
+        refreshScan();
+      } else if (mode === 'real') {
+        refreshScan();
+      }
+      renderCleanPanel();
+    }
     if (name === 'dex') renderDex();
     if (name === 'ach') renderAchievements();
   }
@@ -515,6 +523,12 @@ window.CT = window.CT || {};
     if (!folder || !sel.length) { toast('정리할 파일을 먼저 골라 주세요'); return; }
     confirmModal('데모 청소', '<p><b>' + folder.label + '</b>의 ' + sel.length + '개 파일을 정리합니다. (실제 파일은 건드리지 않아요)</p>', '정리하기', false, runDemoClean);
   }
+
+  UI.resetWithConfirm = function () {
+    confirmModal('마을 초기화', '<p>정리 기록과 도감을 모두 지울까요? 되돌릴 수 없어요.</p>', '초기화', true, function () {
+      CT.resetState(); location.reload();
+    });
+  };
 
   UI.updateBubbles = updateBubbles;
   UI.bubble = bubble;

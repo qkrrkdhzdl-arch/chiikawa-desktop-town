@@ -151,6 +151,7 @@
 
   layout();
   CT.UI.init({ state: state, scene: scene, bridge: bridge });
+  if (bridge && bridge.onReset) bridge.onReset(function () { CT.UI.resetWithConfirm(); });
   if (bridge) { bridge.setIgnore(true); }
 
   // occasionally let villagers chat
