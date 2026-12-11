@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치이카와 도트마을 · 캐릭터 시트</title>
+<style>
+  @font-face { font-family: 'Galmuri11'; src: url('assets/Galmuri11.woff2') format('woff2'); }
+  body { margin: 0; background: #f3e9d2; color: #3a2f42; font-family: 'Galmuri11', sans-serif; padding: 20px; }
+  h1 { font-size: 16px; font-weight: normal; margin: 0 0 14px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 18px; }
+  .cell { text-align: center; }
+  canvas { image-rendering: pixelated; background:
+      linear-gradient(45deg,#e9dcc0 25%,transparent 25%,transparent 75%,#e9dcc0 75%),
+      linear-gradient(45deg,#e9dcc0 25%,#f6efdc 25%,#f6efdc 75%,#e9dcc0 75%);
+    background-size: 16px 16px; background-position: 0 0, 8px 8px; border: 2px solid #3a2f42; }
+  .name { font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>캐릭터 시트 (10×) — 걷기 · 빗자루 · 사스마타 · 간식</h1>
+<div class="grid" id="grid"></div>
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script>
+  const keys = ['chiikawa', 'hachiware', 'usagi', 'momonga', 'kurimanju', 'rakko'];
+  const acts = ['walk', 'sweep', 'sasumata', 'eat'];
+  const S = 10, CW = 40, CH = 24;
+  const grid = document.getElementById('grid');
+  keys.forEach(k => {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    const c = document.createElement('canvas');
+    c.width = CW * acts.length; c.height = CH;
+    c.style.width = (CW * acts.length * S) + 'px';
+    c.style.height = (CH * S) + 'px';
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    acts.forEach((a, i) => {
+      g.save();
+      g.translate(i * CW + CW / 2, 22);
+      CT.drawChar(g, k, 0, 0, false, a, 1.2, 0);
+      g.restore();
+    });
+    d.appendChild(c.cloneNode(false));
+    const cv2 = d.querySelector('canvas');
+    const g2 = cv2.getContext('2d');
+    g2.imageSmoothingEnabled = false;
+    acts.forEach((a, i) => {
+      g2.save();
+      g2.translate(i * CW + CW / 2, 22);
+      CT.drawChar(g2, k, 0, 0, false, a, 1.2, 0);
+      g2.restore();
+    });
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = CT.CHARS[k].name + ' / ' + acts.join(' · ');
+    d.appendChild(n);
+    grid.appendChild(d);
+  });
+</script>
+</body>
+</html>
