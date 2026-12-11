@@ -4,7 +4,13 @@
 쌓인 파일을 정리할 때마다 마을이 자라고, 주민이 늘고, 도감이 채워집니다.
 
 - **웹 미리보기 (폰에서 바로)**: https://qkrrkdhzdl-arch.github.io/chiikawa-desktop-town/
+- **맥북 화면 미리보기**: https://qkrrkdhzdl-arch.github.io/chiikawa-desktop-town/mac.html
+- **폰 액자 미리보기**: https://qkrrkdhzdl-arch.github.io/chiikawa-desktop-town/phone.html
 - **맥북 앱 내려받기 (.dmg)**: [Releases](https://github.com/qkrrkdhzdl-arch/chiikawa-desktop-town/releases/latest)
+
+![맥북 아래 상주하는 마을](docs/shot-mac.png)
+
+![폰 미리보기](docs/shot-phone.png)
 
 ## 무엇을 하나요
 

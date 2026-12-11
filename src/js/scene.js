@@ -865,32 +865,33 @@ window.CT = window.CT || {};
   Scene.prototype.drawGround = function (ctx) {
     var gy = this.groundY, H = this.VH, W = this.VW;
     var stage = CT.stageOf(this.state);
+    // draw in world space but cover the visible window only
+    var x0 = Math.floor(this.camX), w = W + 2;
     // dirt
     var g = ctx.createLinearGradient(0, gy + 7, 0, H);
     g.addColorStop(0, '#7d5747'); g.addColorStop(1, '#57392f');
     ctx.fillStyle = g;
-    ctx.fillRect(0, gy + 7, W, H - gy - 7);
+    ctx.fillRect(x0, gy + 7, w, H - gy - 7);
     for (var i = 0; i < 90; i++) {
-      var sx = (i * 37 + 11) % W, sy = gy + 9 + ((i * 23) % Math.max(1, (H - gy - 11)));
+      var sx = x0 + ((i * 37 + 11) % w), sy = gy + 9 + ((i * 23) % Math.max(1, (H - gy - 11)));
       var c = i % 3 === 0 ? '#46302a' : (i % 3 === 1 ? '#9a7360' : '#6b4a3a');
       px(ctx, sx, sy, i % 5 === 0 ? 3 : 2, 1, c);
     }
     // sidewalk
-    px(ctx, 0, gy, W, 8, '#cfd2cb');
-    px(ctx, 0, gy, W, 1, '#e8ebe3');
-    px(ctx, 0, gy + 7, W, 1, '#a9ab9f');
-    for (var t = 0; t < W + 12; t += 12) {
-      var tx = t - (this.camX % 12);
+    px(ctx, x0, gy, w, 8, '#cfd2cb');
+    px(ctx, x0, gy, w, 1, '#e8ebe3');
+    px(ctx, x0, gy + 7, w, 1, '#a9ab9f');
+    for (var t = 0; t < w + 12; t += 12) {
+      var tx = x0 + t - (x0 % 12);
       px(ctx, tx, gy + 1, 1, 6, 'rgba(120,124,116,0.3)');
     }
-    // curb grass
-    for (var k = 0; k < Math.floor(W / 9); k++) {
-      var gx = (k * 9 + 4) % W;
+    for (var k = 0; k < Math.floor(w / 9) + 1; k++) {
+      var gx = x0 + (k * 9 + 4);
       if ((k * 7) % 3 === 0) px(ctx, gx, gy - 1, 1, 1, '#6faa54');
       if ((k * 5) % 4 === 0) px(ctx, gx + 2, gy - 1, 1, 1, '#5f9450');
     }
     if (stage >= 2) {
-      for (var p = 0; p < Math.floor(W / 26); p++) px(ctx, (p * 26 + 8) % W, gy + 3, 8, 1, 'rgba(150,152,142,0.45)');
+      for (var p = 0; p < Math.floor(w / 26) + 1; p++) px(ctx, x0 + p * 26 + 8, gy + 3, 8, 1, 'rgba(150,152,142,0.45)');
     }
   };
 
