@@ -678,15 +678,16 @@ window.CT = window.CT || {};
     var props = [];
     props.push({ type: 'rock', x: 10 });
     props.push({ type: 'rock', x: this.worldW - 8 });
-    props.push({ type: 'tree', x: 24, seed: 2 });
-    props.push({ type: 'bush', x: 40 });
+    props.push({ type: 'tree', x: 10, seed: 2 });
+    props.push({ type: 'bush', x: 26 });
     for (var i = 1; i < this.buildings.length; i++) {
       var prev = this.buildings[i - 1], b = this.buildings[i];
       var gapW = b.x - (prev.x + prev.w);
       if (gapW > 26) props.push({ type: 'tree', x: prev.x + prev.w + gapW / 2, seed: i + 1 });
       else if (gapW > 14) props.push({ type: 'bush', x: prev.x + prev.w + gapW / 2 });
     }
-    props.push({ type: 'tree', x: this.worldW - 24, seed: 5 });
+    var lastB = this.buildings[this.buildings.length - 1];
+    if (this.worldW - (lastB.x + lastB.w) > 26) props.push({ type: 'tree', x: this.worldW - 16, seed: 5 });
     var mid = this.buildings[Math.floor(this.buildings.length / 2)];
     props.push({ type: 'campfire', x: mid.x + mid.w + 10 });
     props.push({ type: 'bench', x: mid.x - 12 });
