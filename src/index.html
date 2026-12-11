@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9d4ea">
+<title>치이카와 도트마을 · 내 맥북 속 작은 마을</title>
+<meta name="description" content="파일을 정리하면 치이카와 마을이 자라요. 맥북 화면 아래에 상주하는 도트 마을 데스크톱 게임.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wallpaper"></div>
+<div id="hills"></div>
+
+<header id="menubar">
+  <div class="mb-left">
+    <span class="apple">✦</span><b>치이카와 도트마을</b>
+    <span class="mb-item">파일</span><span class="mb-item">마을</span><span class="mb-item">도감</span>
+  </div>
+  <div class="mb-right">
+    <span class="mb-item" id="mb-clock">--:--</span>
+    <a class="dl" id="dl-link" href="#" target="_blank" rel="noopener">맥북 앱 ↓</a>
+  </div>
+</header>
+
+<main id="hero">
+  <h1>내 맥북 아래,<br>작은 치이카와 마을</h1>
+  <p class="hero-sub">쌓인 파일을 정리할 때마다 마을이 자라고, 주민이 늘어요.</p>
+  <p class="hero-tip">건물과 주민을 눌러 보세요 · 화면을 옆으로 밀면 마을이 움직여요</p>
+</main>
+
+<canvas id="stage"></canvas>
+
+<div id="stage-label"><b>작은 촌락</b><span id="stage-sub">0개 정리</span></div>
+
+<nav id="toolbar">
+  <button id="btn-clean" class="tbtn"><i>🧹</i><span>청소</span></button>
+  <button id="btn-dex" class="tbtn"><i>📖</i><span>도감</span><i class="badge" id="badge-dex"></i></button>
+  <button id="btn-ach" class="tbtn"><i>🏅</i><span>업적</span><i class="badge" id="badge-ach"></i></button>
+  <button id="btn-sound" class="tbtn mini"><i>♪</i></button>
+</nav>
+
+<div id="bubbles"></div>
+<div id="toasts"></div>
+
+<section class="panel" id="panel-clean">
+  <div class="panel-head">
+    <span class="panel-title">🧹 컴퓨터 청소</span>
+    <button class="x" data-close-panel>✕</button>
+  </div>
+  <p class="panel-sub">정리한 파일 수만큼 마을이 자라요. 지운 파일은 휴지통으로만 옮겨요.</p>
+  <div class="folders" id="clean-folders"></div>
+  <div class="cats" id="clean-cats"></div>
+  <div class="clean-sum" id="clean-sum"></div>
+  <div class="panel-actions">
+    <button class="btn primary" id="clean-run">휴지통으로 옮기기</button>
+    <button class="btn ghost" id="clean-demo">데모로 청소</button>
+  </div>
+  <div class="clean-result" id="clean-result"></div>
+  <div class="panel-foot only-app">실제 앱은 ~/Downloads · ~/Desktop · ~/.Trash 폴더를 읽어요.</div>
+  <div class="panel-foot only-web">웹 미리보기예요. 실제 파일 대신 예시 파일로 청소를 해 봐요.</div>
+</section>
+
+<section class="panel" id="panel-dex"></section>
+<section class="panel" id="panel-ach"></section>
+<section class="panel-simple" id="panel-info"></section>
+
+<div id="modal"></div>
+
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/state.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // clock in the mock menu bar + mode class
+  (function () {
+    var t = document.getElementById('mb-clock');
+    function tick() {
+      var d = new Date();
+      var hh = String(d.getHours()).padStart(2, '0');
+      var mm = String(d.getMinutes()).padStart(2, '0');
+      t.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hh + ':' + mm;
+    }
+    tick(); setInterval(tick, 20000);
+    document.body.classList.add(window.chiikawa ? 'app' : 'web');
+    if (window.chiikawa) {
+      document.querySelectorAll('.only-web').forEach(function (n) { n.remove(); });
+      document.querySelectorAll('.only-app').forEach(function (n) { n.style.display = ''; });
+      var mb = document.getElementById('menubar'); if (mb) mb.remove();
+      var hero = document.getElementById('hero'); if (hero) hero.remove();
+      var hl = document.getElementById('hills'); if (hl) hl.remove();
+    } else {
+      document.querySelectorAll('.only-app').forEach(function (n) { n.remove(); });
+    }
+  })();
+
+  // visible error badge (helps when debugging on a phone)
+  window.addEventListener('error', function (e) {
+    var t = document.getElementById('toasts');
+    if (!t) return;
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = '⚠ ' + (e.message || 'error');
+    t.appendChild(d);
+  });
+</script>
+</body>
+</html>

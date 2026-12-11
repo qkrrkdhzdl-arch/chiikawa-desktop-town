@@ -1,0 +1,276 @@
+/* 치이카와 도트마을 — pixel sprites & drawing helpers */
+window.CT = window.CT || {};
+(function (CT) {
+  'use strict';
+
+  CT.PAL = {
+    o: '#3a2f42', k: '#2a2231', W: '#fdfbf5', w: '#e2dcec',
+    p: '#f5a7bd', m: '#a4637a', n: '#d98aa0', L: '#6faa54'
+  };
+
+  /* character maps: 14px wide, '.' = transparent */
+  CT.MAPS = {
+    chiikawa: {
+      pal: { W: '#fdfbf6', w: '#e6e0ee' },
+      rows: [
+        '..............',
+        '...oo....oo...',
+        '..oWWo..oWWo..',
+        '..oWWooooWWo..',
+        '.oWWWWWWWWWWo.',
+        '.oWWWWWWWWWWo.',
+        '.oWkkWWWWkkWo.',
+        '.oWkkWWWWkkWo.',
+        '.oWppWWWWppWo.',
+        '.oWWWWmmWWWWo.',
+        '..oWWWWWWWWo..',
+        '...oooooooo...',
+        '..oWWWWWWWWo..',
+        '..oWWWWWWWWo..',
+        '..ooWWooWWoo..',
+        '..............'
+      ]
+    },
+    hachiware: {
+      pal: { B: '#7fa7c4', b: '#5f87a6', W: '#f7f4ec', w: '#e0dbe8' },
+      rows: [
+        '..............',
+        '..o........o..',
+        '.oBo......oBo.',
+        '.oBBooooooBBo.',
+        'oWWWWWWWWWWWWo',
+        'oWWWWWWWWWWWWo',
+        'oWWkkWWWWkkWWo',
+        'oWWkkWWWWkkWWo',
+        'oWWWWWWWWWWWWo',
+        'oWWWWmmmmWWWWo',
+        '.oWWWWWWWWWWo.',
+        '..oooooooooo..',
+        '..oWWWWWWWWo..',
+        '..oWWWWWWWWo..',
+        '..ooWWooWWoo..',
+        '..............'
+      ]
+    },
+    usagi: {
+      pal: { Y: '#f4cd58', y: '#d8ae3a', W: '#fffdf2' },
+      rows: [
+        '...o....o.....',
+        '...o....o.....',
+        '..oYo..oYo....',
+        '..oYYooYYo....',
+        '..oYYYYYYYYo..',
+        '..oYYYYYYYYo..',
+        '..oYkYYYYkYo..',
+        '..oYYYYYYYYo..',
+        '..oYYmmmmYYo..',
+        '..oYYmmmmYYo..',
+        '..oYYYYYYYYo..',
+        '...oYYYYYYo...',
+        '...oYoYYoYo...',
+        '....oo..oo....'
+      ]
+    },
+    momonga: {
+      pal: { P: '#c9bce0', W: '#fbf7ff', w: '#e4dcf2' },
+      rows: [
+        '..oo....oo....',
+        '.oPPo..oPPo...',
+        '.oPPooooPPo...',
+        '.oWWWWWWWWo...',
+        'oWWWWWWWWWWo..',
+        'oWWkkWWkkWWo..',
+        'oWWWWWWWWWWo..',
+        'oWWWWnnWWWWo..',
+        '.oWWWWWWWWo...',
+        '..oooooooo....',
+        '..oWWWWWWo....',
+        '..oWWWWWWo....',
+        '...oo..oo.....',
+        '..............'
+      ]
+    },
+    kurimanju: {
+      pal: { B: '#a9713f', b: '#8a5729', L: '#6faa54', l: '#4f8a3a' },
+      rows: [
+        '......LL......',
+        '.....LlLL.....',
+        '..ooooooooo...',
+        '.oBBBBBBBBBo..',
+        'oBBBBBBBBBBBo.',
+        'oBBkkBBkkBBBo.',
+        'oBBBBBBBBBBBo.',
+        'oBBBmmmmBBBBo.',
+        '.oBBBBBBBBBo..',
+        '..ooooooooo...',
+        '...oBBBBBo....',
+        '...oBBBBBo....',
+        '....oo.oo.....',
+        '..............'
+      ]
+    },
+    rakko: {
+      pal: { R: '#cbb193', r: '#ab8f6f', n: '#7d5b48' },
+      rows: [
+        '..............',
+        '..o......o....',
+        '.oRo....oRo...',
+        '.oRRooooRRo...',
+        '.oRRRRRRRRo...',
+        'oRRRRRRRRRRo..',
+        'oRkRRRRRRkRo..',
+        'oRRRRnnRRRRo..',
+        '.oRRRRRRRRo...',
+        '..oooooooo....',
+        '..oRRRRRRo....',
+        '..oRRRRRRo....',
+        '...oo..oo.....',
+        '..............'
+      ]
+    }
+  };
+
+  CT.makeCanvas = function (w, h) {
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0);
+    var x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    return c;
+  };
+
+  CT.px = function (ctx, x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  };
+
+  /* draw a char map onto a canvas */
+  function bakeMap(map, pal, flip) {
+    var rows = map.rows;
+    var h = rows.length, w = 0;
+    for (var i = 0; i < h; i++) w = Math.max(w, rows[i].length);
+    var c = CT.makeCanvas(w, h), g = c.getContext('2d');
+    for (var y = 0; y < h; y++) {
+      var row = rows[y];
+      for (var x = 0; x < row.length; x++) {
+        var ch = row[x];
+        if (ch === '.' || ch === ' ') continue;
+        var col = pal[ch] || CT.PAL[ch];
+        if (!col) continue;
+        var dx = flip ? (w - 1 - x) : x;
+        g.fillStyle = col;
+        g.fillRect(dx, y, 1, 1);
+      }
+    }
+    return c;
+  }
+
+  var charCache = {};
+  CT.charImage = function (name, flip) {
+    var key = name + (flip ? ':L' : ':R');
+    if (!charCache[key]) charCache[key] = bakeMap(CT.MAPS[name], CT.MAPS[name].pal, !!flip);
+    return charCache[key];
+  };
+
+  /* a character sprite with cheap animation:
+     bob = vertical offset in px, act = 'walk'|'sweep'|'eat'|'talk'|'sasumata'|'jump',
+     t = seconds */
+  CT.drawChar = function (ctx, name, x, y, flip, act, t, bob) {
+    var img = CT.charImage(name, flip);
+    var w = img.width, h = img.height;
+    var ox = Math.round(x - w / 2), oy = Math.round(y - h);
+    ctx.drawImage(img, ox, oy + (bob || 0));
+
+    // blink: paint a thin line over the eyes now and then
+    var blink = (Math.sin(t * 0.9 + x * 0.7) > 0.985);
+    if (blink) {
+      ctx.globalAlpha = 0.9;
+      CT.px(ctx, ox + 3, oy + 7 + (bob || 0), 2, 1, '#2a2231');
+      CT.px(ctx, ox + 8, oy + 7 + (bob || 0), 2, 1, '#2a2231');
+      CT.px(ctx, ox + 3, oy + 6 + (bob || 0), 2, 1, CT.PAL.W);
+      CT.px(ctx, ox + 8, oy + 6 + (bob || 0), 2, 1, CT.PAL.W);
+      ctx.globalAlpha = 1;
+    }
+
+    if (act === 'sweep') CT.drawBroom(ctx, ox, oy + 8 + (bob || 0), flip, t);
+    else if (act === 'sasumata') CT.drawSpear(ctx, ox, oy + 6 + (bob || 0), flip);
+    else if (act === 'eat') CT.drawSnack(ctx, ox + (flip ? 1 : 10), oy + 9 + (bob || 0));
+  };
+
+  CT.drawBroom = function (ctx, ox, oy, flip, t) {
+    var bx = flip ? ox + 1 : ox + 10;
+    var sway = Math.sin(t * 9) > 0 ? 1 : 0;
+    CT.px(ctx, bx, oy, 1, 5, '#b98a52');
+    CT.px(ctx, bx + sway, oy + 5, 3, 1, '#d9b76a');
+    CT.px(ctx, bx + sway, oy + 6, 3, 2, '#e8cd8c');
+    CT.px(ctx, bx + sway, oy + 8, 3, 1, '#b98a52');
+  };
+
+  CT.drawSpear = function (ctx, ox, oy, flip) {
+    var bx = flip ? ox - 2 : ox + 13;
+    CT.px(ctx, bx, oy - 2, 1, 9, '#9a7b52');
+    CT.px(ctx, bx - 1, oy - 4, 3, 2, '#c9ccd6');
+    CT.px(ctx, bx - 1, oy - 2, 1, 1, '#c9ccd6');
+  };
+
+  CT.drawSnack = function (ctx, x, y) {
+    CT.px(ctx, x, y, 3, 3, '#f3e4b8');
+    CT.px(ctx, x, y, 3, 1, '#fbf3d8');
+    CT.px(ctx, x + 1, y - 1, 1, 1, '#d9776a');
+  };
+
+  /* ---- falling file icons ---- */
+  var ICON = {
+    doc: function (g, x, y) {
+      CT.px(g, x, y, 6, 8, '#f6f1e2'); CT.px(g, x + 6, y + 1, 1, 1, '#f6f1e2');
+      CT.px(g, x + 1, y + 2, 4, 1, '#9aa8bd'); CT.px(g, x + 1, y + 4, 4, 1, '#9aa8bd'); CT.px(g, x + 1, y + 6, 3, 1, '#9aa8bd');
+      CT.px(g, x, y, 6, 1, '#3a2f42'); CT.px(g, x, y + 7, 6, 1, '#3a2f42');
+      CT.px(g, x, y, 1, 8, '#3a2f42'); CT.px(g, x + 6, y + 1, 1, 7, '#3a2f42');
+    },
+    music: function (g, x, y) {
+      CT.px(g, x + 2, y, 2, 1, '#3a2f42'); CT.px(g, x + 4, y + 1, 1, 5, '#7a4f7d');
+      CT.px(g, x + 1, y + 5, 3, 2, '#c78fb0'); CT.px(g, x + 1, y + 5, 3, 1, '#e7b6d0');
+      CT.px(g, x, y + 6, 1, 1, '#3a2f42'); CT.px(g, x + 4, y + 6, 1, 1, '#3a2f42');
+    },
+    video: function (g, x, y) {
+      CT.px(g, x, y + 1, 7, 6, '#3f3a4a'); CT.px(g, x + 1, y + 2, 5, 4, '#8f7fc7');
+      CT.px(g, x + 3, y + 3, 1, 2, '#f6f1e2');
+    },
+    image: function (g, x, y) {
+      CT.px(g, x, y + 1, 7, 6, '#3a2f42'); CT.px(g, x + 1, y + 2, 5, 4, '#8fbf7f');
+      CT.px(g, x + 2, y + 3, 1, 1, '#f6f1e2'); CT.px(g, x + 4, y + 4, 2, 2, '#5f8a4f');
+    },
+    other: function (g, x, y) {
+      CT.px(g, x + 1, y + 1, 5, 1, '#c7a76f'); CT.px(g, x, y + 2, 7, 5, '#c7a76f');
+      CT.px(g, x, y + 6, 7, 1, '#8f7444');
+    }
+  };
+  CT.drawFileIcon = function (ctx, cat, x, y) {
+    (ICON[cat] || ICON.other)(ctx, Math.round(x), Math.round(y));
+  };
+
+  CT.drawHeart = function (ctx, x, y, c) {
+    c = c || '#f07a90';
+    CT.px(ctx, x, y, 2, 1, c); CT.px(ctx, x + 3, y, 2, 1, c);
+    CT.px(ctx, x, y + 1, 5, 2, c); CT.px(ctx, x + 1, y + 3, 3, 1, c); CT.px(ctx, x + 2, y + 4, 1, 1, c);
+  };
+
+  CT.drawStar = function (ctx, x, y, c) {
+    c = c || '#f6d565';
+    CT.px(ctx, x + 2, y, 1, 1, c); CT.px(ctx, x + 1, y + 1, 3, 1, c); CT.px(ctx, x, y + 2, 5, 1, c);
+    CT.px(ctx, x + 1, y + 3, 3, 1, c); CT.px(ctx, x + 1, y + 4, 1, 1, c); CT.px(ctx, x + 3, y + 4, 1, 1, c);
+  };
+
+  /* soft cloud band, drawn with alpha */
+  CT.drawCloud = function (ctx, x, y, w, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#ffffff';
+    var h = Math.max(2, Math.round(w * 0.28));
+    ctx.beginPath();
+    ctx.rect(Math.round(x), Math.round(y), Math.round(w), h);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.rect(Math.round(x + w * 0.18), Math.round(y - h * 0.5), Math.round(w * 0.4), h * 1.4);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  };
+})(window.CT);

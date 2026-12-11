@@ -1,0 +1,54 @@
+name: build-mac
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'electron/**'
+      - 'build/**'
+      - 'package.json'
+      - '.github/workflows/build-mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Build dmg + zip (arm64, x64)
+        run: npx electron-builder --mac --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: List artifacts
+        run: ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chiikawa-town-mac
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish release (v1.0.0)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || \
+            gh release create v1.0.0 --title "치이카와 도트마을 v1.0.0" --notes-file RELEASE_NOTES.md
+          gh release upload v1.0.0 dist/*.dmg dist/*.zip --clobber
+          gh release view v1.0.0 --json url -q .url
