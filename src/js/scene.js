@@ -456,22 +456,33 @@ window.CT = window.CT || {};
 
   /* ================= props ================= */
   function drawTree(ctx, x, base, seed, night) {
-    var hgt = 18 + (seed % 3) * 4;
-    px(ctx, x - 1, base - hgt, 3, hgt, OUT);
-    px(ctx, x, base - hgt, 1, hgt, '#8a6340');
-    // trunk branch
-    px(ctx, x - 3, base - hgt + 4, 3, 1, '#7a5535');
-    var cy = base - hgt;
-    // canopy: 4 stacked layers, widest at the bottom
-    var layers = [[7, 0], [9, 4], [10, 8], [8, 12]];
-    for (var i = 0; i < layers.length; i++) {
-      var lw = layers[i][0], ly = cy + layers[i][1];
-      px(ctx, x - lw - 1, ly - 1, lw * 2 + 2, 6, OUT);
-      px(ctx, x - lw, ly, lw * 2, 4, i % 2 ? '#4f7f46' : '#5b8f4d');
-      px(ctx, x - lw + 1, ly, Math.max(2, lw - 2), 1, '#77ad64');
-      px(ctx, x - lw + 2, ly + 3, Math.max(2, lw - 4), 1, '#42703c');
+    var hgt = 20 + (seed % 3) * 5;
+    var trunkH = Math.round(hgt * 0.32);
+    // trunk
+    px(ctx, x - 2, base - trunkH, 4, trunkH, OUT);
+    px(ctx, x - 1, base - trunkH, 2, trunkH, '#7a5535');
+    px(ctx, x, base - trunkH, 1, trunkH, '#95683f');
+    // pine canopy: stepped triangle with a dark outline
+    var top = base - hgt, canH = hgt - trunkH + 2, halfBase = Math.round(hgt * 0.34);
+    for (var y = 0; y < canH; y++) {
+      var t = y / canH;
+      var hw = Math.max(1, Math.round(halfBase * Math.pow(t, 0.85)));
+      // jagged edge every other row
+      if (y % 3 === 1) hw = Math.max(1, hw - 1);
+      px(ctx, x - hw - 1, top + y, hw * 2 + 2, 1, OUT);
     }
-    if (night) { ctx.globalAlpha = 0.14; px(ctx, x - 8, cy - 2, 16, hgt, '#2a3a60'); ctx.globalAlpha = 1; }
+    for (var y2 = 0; y2 < canH; y2++) {
+      var t2 = y2 / canH;
+      var hw2 = Math.max(1, Math.round(halfBase * Math.pow(t2, 0.85)));
+      if (y2 % 3 === 1) hw2 = Math.max(1, hw2 - 1);
+      var shade = (y2 % 4 < 2) ? '#3f6b3c' : '#4d7d45';
+      px(ctx, x - hw2, top + y2, hw2 * 2, 1, shade);
+      px(ctx, x - hw2, top + y2, Math.max(1, Math.round(hw2 * 0.5)), 1, '#6b9a5a');
+      px(ctx, x + Math.round(hw2 * 0.4), top + y2, Math.max(1, Math.round(hw2 * 0.6)), 1, '#365c33');
+    }
+    // snow / highlight cap
+    px(ctx, x - 1, top, 3, 1, '#8fbf7f');
+    if (night) { ctx.globalAlpha = 0.14; px(ctx, x - 8, top, 16, hgt, '#2a3a60'); ctx.globalAlpha = 1; }
   }
 
   function drawBush(ctx, x, base) {
