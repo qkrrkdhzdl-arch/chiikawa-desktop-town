@@ -122,7 +122,7 @@ body.app #hero { display: none; }
 }
 
 #stage-label {
-  position: fixed; left: 12px; bottom: calc(var(--stripH) + 10px); z-index: 12;
+  position: fixed; left: 10px; bottom: 8px; z-index: 12;
   display: flex; flex-direction: column; gap: 2px;
   font-size: 11px; color: #2a2434;
   background: rgba(253, 244, 222, 0.86);
@@ -137,21 +137,21 @@ body.app #stage-label { bottom: 10px; left: 10px; }
 
 /* ---------- toolbar ---------- */
 #toolbar {
-  position: fixed; right: 12px; bottom: calc(var(--stripH) + 10px); z-index: 25;
-  display: flex; flex-direction: column; gap: 8px;
+  position: fixed; right: 10px; bottom: 8px; z-index: 25;
+  display: flex; flex-direction: row; gap: 6px; align-items: flex-end;
 }
-body.app #toolbar { bottom: 10px; right: 10px; }
+body.app #toolbar { bottom: 8px; right: 10px; }
 .tbtn {
   position: relative;
-  width: 58px; height: 50px;
+  width: 52px; height: 44px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   background: var(--paper); border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 rgba(43, 33, 54, 0.3);
   font-size: 11px; padding: 0;
   transition: transform 0.06s, box-shadow 0.06s;
 }
-.tbtn i { font-style: normal; font-size: 17px; line-height: 1; }
-.tbtn.mini { width: 34px; height: 34px; align-self: flex-end; }
+.tbtn i { font-style: normal; font-size: 15px; line-height: 1; }
+.tbtn.mini { width: 32px; height: 32px; align-self: flex-end; }
 .tbtn:hover { background: #fff8e6; }
 .tbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(43, 33, 54, 0.3); }
 .tbtn .badge {
@@ -406,8 +406,8 @@ body.app .panel-simple { bottom: 10px; }
   .book { grid-template-columns: 1fr; }
   .page.left { border-right: none; border-bottom: 1px dashed rgba(160, 130, 90, 0.4); min-height: 0; }
   .dex-grid { grid-template-columns: repeat(2, 1fr); }
-  .tbtn { width: 50px; height: 44px; }
-  .tbtn i { font-size: 15px; }
+  .tbtn { width: 46px; height: 40px; font-size: 10px; }
+  .tbtn i { font-size: 14px; }
   #stage-label { font-size: 10px; padding: 3px 6px; }
   .toast { font-size: 11px; }
 }
