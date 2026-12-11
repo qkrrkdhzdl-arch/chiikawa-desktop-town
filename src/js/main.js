@@ -5,6 +5,7 @@
   var canvas = document.getElementById('stage');
   var ctx = canvas.getContext('2d');
   var bridge = window.chiikawa || null;
+  var appMode = !!bridge || /[?&]app=1/.test(location.search);
   var state = CT.loadState();
 
   /* ?seed=60 — 미리 자란 마을을 구경하는 데모 상태 */
@@ -30,7 +31,7 @@
   function layout() {
     var W = Math.max(240, window.innerWidth);
     var H = Math.max(140, window.innerHeight);
-    var townH = bridge ? H : Math.max(210, Math.min(430, Math.round(H * 0.42)));
+    var townH = appMode ? H : Math.max(210, Math.min(430, Math.round(H * 0.42)));
     var S = 2;
     for (var s = 2; s <= 4; s++) {
       if (townH / s >= 86 && W / s >= 118) S = s;

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치이카와 도트마을 · 맥북 화면 미리보기</title>
+<style>
+  @font-face { font-family: 'Galmuri11'; src: url('assets/Galmuri11.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; overflow: hidden; font-family: 'Galmuri11', sans-serif; background: #0d1017; }
+  .desk {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(80% 60% at 20% 0%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%),
+      linear-gradient(160deg, #1b2740 0%, #2c3f5e 38%, #4a5f7d 70%, #6b7c94 100%);
+  }
+  .menubar {
+    position: fixed; top: 0; left: 0; right: 0; height: 28px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; font-size: 12px; color: #fff;
+    background: rgba(20, 18, 26, .35); backdrop-filter: blur(12px);
+  }
+  .menubar .l, .menubar .r { display: flex; gap: 14px; align-items: center; opacity: .9; }
+  .dock {
+    position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%);
+    display: flex; gap: 8px; padding: 6px 10px; border-radius: 14px;
+    background: rgba(255, 255, 255, .16); backdrop-filter: blur(14px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  }
+  .dock i {
+    width: 34px; height: 34px; border-radius: 8px; display: block;
+    background: linear-gradient(160deg, #ffffff, #cfd7e4); opacity: .85;
+  }
+  .dock i:nth-child(2) { background: linear-gradient(160deg, #7ec8e3, #4b9fc9); }
+  .dock i:nth-child(3) { background: linear-gradient(160deg, #ffd98a, #e8a03f); }
+  .dock i:nth-child(4) { background: linear-gradient(160deg, #c9a0e8, #8d6bb5); }
+  .dock i:nth-child(5) { background: linear-gradient(160deg, #ffffff, #b9c2cf); }
+  .win {
+    position: fixed; left: 7vw; top: 9vh; width: 44vw; height: 42vh;
+    background: rgba(248, 246, 242, .96); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.4); font-size: 12px; color: #333;
+  }
+  .win .bar { height: 24px; background: #e8e4dc; display: flex; align-items: center; padding: 0 10px; gap: 6px; }
+  .win .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d0c8bd; display: block; }
+  .win .bar i:first-child { background: #ef6a5f; } .win .bar i:nth-child(2) { background: #f5bd4f; } .win .bar i:nth-child(3) { background: #61c454; }
+  .win .body { padding: 10px 12px; line-height: 1.7; color: #6b6b6b; }
+  .win h4 { margin: 0 0 6px; font-size: 13px; color: #333; font-weight: normal; }
+  .strip { position: fixed; left: 0; right: 0; bottom: 0; height: 300px; }
+  .strip iframe { width: 100%; height: 300px; border: 0; display: block; background: transparent; }
+  .note {
+    position: fixed; left: 14px; top: 40px; font-size: 11px; color: rgba(255,255,255,.6);
+  }
+  .arrow { position: fixed; right: 22px; bottom: 320px; font-size: 11px; color: rgba(255,255,255,.75); text-align: right; }
+</style>
+</head>
+<body>
+<div class="desk"></div>
+<div class="menubar">
+  <div class="l"><span>✦</span><b style="font-weight:normal">Finder</b><span>파일</span><span>편집</span><span>보기</span></div>
+  <div class="r"><span>⌘</span><span>⌥</span><span id="clock">--:--</span></div>
+</div>
+
+<div class="win">
+  <div class="bar"><i></i><i></i><i></i></div>
+  <div class="body">
+    <h4>Downloads</h4>
+    녹음 (2195).m4a · 18.4MB<br>
+    회의록.pdf · 1.2MB<br>
+    스크린샷 2026-12-11.png · 4.8MB<br>
+    archive.zip · 220MB
+  </div>
+</div>
+
+<div class="note">맥북 화면 아래 300px에 이렇게 상주합니다</div>
+<div class="arrow">↘ 이 부분만 클릭을 받아요</div>
+
+<div class="dock">
+  <i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<div class="strip"><iframe src="index.html?app=1&v20261212e" title="치이카와 도트마을 오버레이"></iframe></div>
+
+<script>
+  (function () {
+    var c = document.getElementById('clock');
+    function tick() {
+      var d = new Date();
+      c.textContent = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    tick(); setInterval(tick, 20000);
+  })();
+</script>
+</body>
+</html>

@@ -84,8 +84,9 @@
       t.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hh + ':' + mm;
     }
     tick(); setInterval(tick, 20000);
-    document.body.classList.add(window.chiikawa ? 'app' : 'web');
-    if (window.chiikawa) {
+    var isApp = !!window.chiikawa || /[?&]app=1/.test(location.search);
+    document.body.classList.add(isApp ? 'app' : 'web');
+    if (isApp) {
       document.querySelectorAll('.only-web').forEach(function (n) { n.remove(); });
       document.querySelectorAll('.only-app').forEach(function (n) { n.style.display = ''; });
       var mb = document.getElementById('menubar'); if (mb) mb.remove();
