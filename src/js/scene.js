@@ -914,7 +914,7 @@ window.CT = window.CT || {};
       for (var i = 1; i < this.buildings.length; i++) {
         var a = this.buildings[i - 1], b = this.buildings[i];
         if (!a || !b) continue;
-        var y = this.groundY - Math.max(a.h, b.h) - 2;
+        var y = this.groundY - 42;
         drawBunting(ctx, a.x + a.w - 2, b.x + 2, y, this.t);
       }
     }
